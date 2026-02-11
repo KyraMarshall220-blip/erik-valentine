@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erik's Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(to bottom right, #ff758c, #ff7eb3);
+    color: white;
+    overflow: hidden;
+}
+
+.container {
+    padding: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 3em;
+    margin-top: 20px;
+}
+
+img {
+    width: 80%;
+    max-width: 400px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+p {
+    font-size: 1.3em;
+    margin: 15px;
+}
+
+#counter {
+    font-size: 1.4em;
+    margin-top: 10px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 15px;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+#noBtn {
+    background-color: white;
+    color: #ff4d6d;
+    position: absolute;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* 💕 Floating hearts */
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.7);
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC (You must add the MP3 file to your folder) -->
+<audio autoplay loop>
+  <source src="3am.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>Erik 💖</h1>
+    <img src="us.jpg" alt="Us being cute and chaotic">
+
+    <p>From being chaotic together...</p>
+    <p>To sticking tongues out at life 😜</p>
+    <p>I wouldn't want to do this with anyone else.</p>
+
+    <div id="counter"></div>
+
+    <p>So Erik...</p>
+    <h2>Will you be my Valentine? 💘</h2>
+
+    <button id="yesBtn">Yes obviously 🙄💖</button>
+    <button id="noBtn">No 🤨</button>
+</div>
+
+<script>
+// 💕 ANNIVERSARY DATE
+const anniversary = new Date("2022-03-16");
+
+function updateCounter() {
+    const now = new Date();
+    const diff = now - anniversary;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+    document.getElementById("counter").innerHTML =
+        "We've survived each other for <b>" + days + "</b> days and counting 😂❤️";
+}
+
+updateCounter();
+
+// Funny moving No button
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", function() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+document.getElementById("yesBtn").addEventListener("click", function() {
+    document.body.innerHTML = `
+        <h1>HE KNEW BETTER 😌💖</h1>
+        <p>Happy Anniversary my favorite human.</p>
+        <p>Forever stuck with me 😘</p>
+    `;
+});
+
+// 💕 Create floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
